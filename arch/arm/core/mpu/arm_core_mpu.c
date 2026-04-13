@@ -361,6 +361,10 @@ int arch_mem_domain_max_partitions_get(void)
 			ARM_CORE_MPU_NUM_MPU_REGIONS_FOR_MPU_STACK_GUARD;
 	}
 
+#if !defined(CONFIG_MPU_GAP_FILLING)
+	available_regions += MPU_DYNAMIC_REGION_AREAS_NUM; /* Compensate for freed region */
+#endif
+
 	return ARM_CORE_MPU_MAX_DOMAIN_PARTITIONS_GET(available_regions);
 }
 

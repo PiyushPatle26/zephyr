@@ -777,6 +777,7 @@ static int mpu_configure_dynamic_mpu_regions(const struct z_arm_mpu_partition
 	 */
 	for (int i = 0; i < MPU_DYNAMIC_REGION_AREAS_NUM; i++) {
 		mpu_clear_region(dyn_reg_info[i].index);
+		mpu_reg_index--;
 	}
 
 	/* The dynamic regions are now programmed on top of
